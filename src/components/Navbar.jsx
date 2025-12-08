@@ -1,7 +1,7 @@
 import React from 'react';
 import { formatPrice } from '../utils/formatPrice';
 
-const Navbar = () => {
+const Navbar = ({ setCurrentView }) => {
   const total = 25000;
   const token = false;
 
@@ -10,7 +10,10 @@ const Navbar = () => {
       <div className="container-fluid">
         <div className="d-flex align-items-center gap-3">
           <span className="navbar-brand mb-0 h1">Pizzería Mamma Mia!</span>
-          <button className="btn btn-outline-light">
+          <button 
+            className="btn btn-outline-light"
+            onClick={() => setCurrentView('home')}
+          >
             🍕 Home
           </button>
         </div>
@@ -27,10 +30,16 @@ const Navbar = () => {
             </>
           ) : (
             <>
-              <button className="btn btn-outline-light">
+              <button 
+                className="btn btn-outline-light"
+                onClick={() => setCurrentView('login')}
+              >
                 🔐 Login
               </button>
-              <button className="btn btn-outline-light">
+              <button 
+                className="btn btn-outline-light"
+                onClick={() => setCurrentView('register')}
+              >
                 🔐 Register
               </button>
             </>
